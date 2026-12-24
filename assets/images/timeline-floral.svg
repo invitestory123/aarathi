@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <!-- Soft Pastel & Olive Glow -->
+    <radialGradient id="aranyaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf9" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#f2edf7" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#c9d0b4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#626e4f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Olive Leaf Gradient -->
+    <linearGradient id="oliveLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8d9b73"/>
+      <stop offset="50%" stop-color="#556341"/>
+      <stop offset="100%" stop-color="#364028"/>
+    </linearGradient>
+
+    <!-- Lavender Purple Petal -->
+    <linearGradient id="lavenderPetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5effb"/>
+      <stop offset="48%" stop-color="#d2c3ea"/>
+      <stop offset="100%" stop-color="#9e8ac4"/>
+    </linearGradient>
+
+    <!-- Powder / Periwinkle Blue Petal -->
+    <linearGradient id="bluePetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f6fc"/>
+      <stop offset="48%" stop-color="#b9d0ee"/>
+      <stop offset="100%" stop-color="#7f9fc9"/>
+    </linearGradient>
+
+    <!-- Blush Pastel Pink Petal -->
+    <linearGradient id="pinkPetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcf3f6"/>
+      <stop offset="48%" stop-color="#eec4d2"/>
+      <stop offset="100%" stop-color="#c88fa3"/>
+    </linearGradient>
+
+    <!-- Warm Brass Stamen Core -->
+    <radialGradient id="oliveBrassCore" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fffdf4"/>
+      <stop offset="30%" stop-color="#fae39b"/>
+      <stop offset="70%" stop-color="#c5a045"/>
+      <stop offset="100%" stop-color="#664d12"/>
+    </radialGradient>
+
+    <filter id="oliveShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2a3320" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <circle cx="80" cy="80" r="76" fill="url(#aranyaGlow)"/>
+
+  <g filter="url(#oliveShadow)">
+    <!-- Slender Olive Leaves Flanking -->
+    <g id="oliveLeaves">
+      <path d="M 80,80 C 105,48 135,42 145,28 C 128,52 118,72 80,80 Z" fill="url(#oliveLeafGrad)"/>
+      <path d="M 80,80 C 55,112 25,118 15,132 C 32,108 42,88 80,80 Z" fill="url(#oliveLeafGrad)"/>
+      <path d="M 80,80 C 48,55 42,25 28,15 C 52,28 72,42 80,80 Z" fill="url(#oliveLeafGrad)"/>
+      <path d="M 80,80 C 112,105 118,135 132,145 C 108,132 88,118 80,80 Z" fill="url(#oliveLeafGrad)"/>
+    </g>
+
+    <!-- 8-Petal Blossom alternating Lavender Purple, Powder Blue, and Blush Pink -->
+    <g id="blossomPetals">
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" fill="url(#lavenderPetal)" stroke="#7c6e98" stroke-width="0.55"/>
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" transform="rotate(45 80 80)" fill="url(#bluePetal)" stroke="#6880a1" stroke-width="0.55"/>
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" transform="rotate(90 80 80)" fill="url(#pinkPetal)" stroke="#a37486" stroke-width="0.55"/>
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" transform="rotate(135 80 80)" fill="url(#lavenderPetal)" stroke="#7c6e98" stroke-width="0.55"/>
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" transform="rotate(180 80 80)" fill="url(#bluePetal)" stroke="#6880a1" stroke-width="0.55"/>
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" transform="rotate(225 80 80)" fill="url(#pinkPetal)" stroke="#a37486" stroke-width="0.55"/>
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" transform="rotate(270 80 80)" fill="url(#lavenderPetal)" stroke="#7c6e98" stroke-width="0.55"/>
+      <path d="M 80,80 C 66,54 68,26 80,18 C 92,26 94,54 80,80 Z" transform="rotate(315 80 80)" fill="url(#bluePetal)" stroke="#6880a1" stroke-width="0.55"/>
+    </g>
+
+    <!-- Warm Brass Stamen Core -->
+    <circle cx="80" cy="80" r="15.5" fill="#fcf9ee" stroke="#8d9b73" stroke-width="0.55"/>
+    <circle cx="80" cy="80" r="8.5" fill="url(#oliveBrassCore)" stroke="#554116" stroke-width="0.6"/>
+    <circle cx="78" cy="78" r="2.2" fill="#ffffff" opacity="0.95"/>
+  </g>
+</svg>
