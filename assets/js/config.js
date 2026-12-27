@@ -53,6 +53,18 @@ window.INVITE_CONFIG = {
     minutes: "Minutes",
     seconds: "Seconds"
   },
+  diya: {
+    eyebrow: "A little light to carry",
+    headingLead: "For our new home,",
+    headingEm: "and the love that fills it.",
+    copy: "Every warm home begins with a single flame.\nLight a little diya to bless this new beginning.",
+    buttonLight: "Light a little diya",
+    buttonPutOut: "Put out the diya",
+    statusIdle: "A small light, for the warmth we share.",
+    statusLit: "May this home always be filled with peace, laughter, and light.",
+    materialNote: "A sculpted clay diya · tap to light",
+    fallbackNote: "A little clay lamp, rendered in paper & light"
+  },
   events: {
     eyebrow: "Join us for",
     heading: "The Celebration",

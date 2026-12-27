@@ -159,9 +159,49 @@
     `;
   };
 
+  const renderDiya = () => {
+    const d = cfg.diya;
+    return `
+      <section class="sec diya-sec" id="a-little-light">
+        <span class="sec-art" aria-hidden="true"></span>
+        <div class="light-chapter" id="lightChapter">
+          <div class="light-wash" aria-hidden="true"></div>
+          <div class="pencil-stars" aria-hidden="true">
+            <svg viewBox="0 0 80 80"><path d="m40 2 5 28 28-12-22 22 26 12-29-2-8 28-5-28-28 12 22-22L3 28l29 2Z"/></svg>
+            <svg viewBox="0 0 80 80"><path d="m40 2 5 28 28-12-22 22 26 12-29-2-8 28-5-28-28 12 22-22L3 28l29 2Z"/></svg>
+          </div>
+          <p class="eyebrow">${esc(d.eyebrow)}</p>
+          <h2 class="light-heading">${esc(d.headingLead)}<br><em>${esc(d.headingEm)}</em></h2>
+          <p class="light-copy">${esc(d.copy)}</p>
+          <div class="diya-stage" id="diyaStage">
+            <div class="diya-halo" aria-hidden="true"></div>
+            <canvas id="diya-canvas" width="720" height="480" aria-hidden="true"></canvas>
+            <div class="diya-fallback" aria-hidden="true"><span></span></div>
+            <div class="flame" aria-hidden="true"><i></i></div>
+            <svg class="lamp-doodle" viewBox="0 0 500 120" aria-hidden="true"><path d="M40 55q-17-25-8-40m7 39-25-7m445 6q24-17 21-32m-20 34 28-1M143 97q110 24 210-1"/></svg>
+          </div>
+          <button type="button" class="light-button" id="light-diya" aria-pressed="false">
+            <span>${esc(d.buttonLight)}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7" r="3.4" fill="#c9bae6"/>
+              <circle cx="16.8" cy="10.5" r="3.4" fill="#b4cbe9"/>
+              <circle cx="14.9" cy="16.2" r="3.4" fill="#ebc1cf"/>
+              <circle cx="9.1" cy="16.2" r="3.4" fill="#c9bae6"/>
+              <circle cx="7.2" cy="10.5" r="3.4" fill="#b4cbe9"/>
+              <circle cx="12" cy="12" r="2.6" fill="#d9a648"/>
+            </svg>
+          </button>
+          <p id="light-status" class="light-status" role="status">${esc(d.statusIdle)}</p>
+          <p class="material-note" id="diyaMaterialNote">${esc(d.materialNote)}</p>
+        </div>
+      </section>
+    `;
+  };
+
   $("#sections").innerHTML = [
     renderInvitation(),
     renderScratch(),
+    renderDiya(),
     renderCountdown(),
     renderEvents(),
     renderClosing()
@@ -576,6 +616,56 @@
       );
     });
   });
+
+  // Interactive 3D Sculpted Clay Diya (Yaadein)
+  (() => {
+    const canvas = $("#diya-canvas");
+    const stage = $("#diyaStage");
+    const card = $("#lightChapter");
+    const btn = $("#light-diya");
+    const status = $("#light-status");
+    const note = $("#diyaMaterialNote");
+    if (!canvas || !stage || !card || !btn) return;
+
+    const d = cfg.diya;
+    const reducedMedia = matchMedia("(prefers-reduced-motion: reduce)");
+    let diya = null;
+    let lit = false;
+
+    try {
+      if (typeof window.initDiya === "function") {
+        diya = window.initDiya(canvas, { isReduced: () => reducedMedia.matches });
+      }
+    } catch (_) {
+      diya = null;
+    }
+
+    if (diya) {
+      stage.classList.add("webgl-ready");
+    } else {
+      canvas.hidden = true;
+      if (note) note.textContent = d.fallbackNote;
+    }
+
+    canvas.addEventListener("webglcontextlost", () => stage.classList.remove("webgl-ready"));
+    canvas.addEventListener("webglcontextrestored", () => {
+      if (diya) stage.classList.add("webgl-ready");
+    });
+
+    const toggleDiya = () => {
+      lit = !lit;
+      card.classList.toggle("is-lit", lit);
+      btn.setAttribute("aria-pressed", String(lit));
+      btn.querySelector("span").textContent = lit ? d.buttonPutOut : d.buttonLight;
+      if (status) status.textContent = lit ? d.statusLit : d.statusIdle;
+      diya?.setLit(lit);
+      if (lit) burstPetals(stage, 28);
+    };
+
+    btn.addEventListener("click", toggleDiya);
+    stage.addEventListener("click", toggleDiya);
+    stage.style.cursor = "pointer";
+  })();
 
   // Scroll-linked floral cursor inside the arched Events card
   (function initTimelineFloral() {
