@@ -285,6 +285,15 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.2em;
   color: var(--ink);
 }
+.hero-invite {
+  margin: 0.4rem auto 0.2rem;
+  max-width: 19.5rem;
+  font: italic 500 clamp(1.32rem, 5.2vw, 1.58rem)/1.58 var(--body);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: pre-line;
+  text-wrap: balance;
+}
 .hero-place {
   margin: 0.15rem 0 0;
   font: 500 0.65rem/1.6 var(--serif);
@@ -304,16 +313,8 @@ body.go .house-rise { animation: rise-in 1.25s var(--ease) 0.45s forwards; }
 body.go .diya-drop { animation: diya-in 1.75s linear 0.75s forwards; }
 body.go .diya { animation: sway 3.8s ease-in-out 2.5s infinite alternate; }
 body.go .hero-text > * { animation: up 0.9s var(--ease) forwards; }
-body.go .hero-text > :nth-child(1) { animation-delay: 0.1s; }
-body.go .hero-text > :nth-child(2) { animation-delay: 0.25s; }
-body.go .hero-text > .names { animation: none; opacity: 1; transform: none; }
-body.go .names span { animation: up 0.9s var(--ease) forwards; }
-body.go .names span:nth-child(1) { animation-delay: 0.4s; }
-body.go .names span:nth-child(2) { animation-delay: 0.55s; }
-body.go .names span:nth-child(3) { animation-delay: 0.7s; }
-body.go .hero-text > .rule { opacity: 1; animation: draw-x 1s var(--ease) 0.85s forwards; }
-body.go .hero-text > :nth-child(5) { animation-delay: 1s; }
-body.go .hero-text > :nth-child(6) { animation-delay: 1.1s; }
+body.go .hero-text > :nth-child(1) { animation-delay: 0.2s; }
+body.go .hero-text > .rule { opacity: 1; animation: draw-x 1s var(--ease) 0.6s forwards; }
 
 @keyframes drop-in { to { transform: translateY(0); } }
 @keyframes rise-in { to { transform: translateY(0); opacity: 1; } }
@@ -614,7 +615,8 @@ body.go .hero-text > :nth-child(6) { animation-delay: 1.1s; }
    ========================================================================== */
 .diya-sec {
   padding-inline: 1.15rem;
-  padding-block: clamp(2.8rem, 7vw, 3.8rem);
+  padding-top: clamp(3rem, 7vw, 3.8rem);
+  padding-bottom: clamp(3.4rem, 8vw, 4.4rem);
 }
 .diya-sec .sec-art::before { display: none; }
 
@@ -696,8 +698,8 @@ body.go .hero-text > :nth-child(6) { animation-delay: 1.1s; }
   position: relative;
   z-index: 2;
   margin: 0.55rem 0 0;
-  font: 400 clamp(1.55rem, 6.2vw, 2rem)/1.22 var(--serif);
-  letter-spacing: 0.04em;
+  font: 400 clamp(1.38rem, 5.4vw, 1.72rem)/1.28 var(--serif);
+  letter-spacing: 0.05em;
   color: #f9f3e3;
   text-wrap: balance;
 }
@@ -974,9 +976,11 @@ body.go .hero-text > :nth-child(6) { animation-delay: 1.1s; }
   color: #efe5cf;
 }
 .ev .venue {
-  margin: 0.35rem 0 0;
-  font: italic 400 1.15rem/1.4 var(--body);
+  margin: 0.35rem auto 0;
+  max-width: 19rem;
+  font: italic 400 1.15rem/1.45 var(--body);
   color: #efe5cf;
+  text-wrap: balance;
 }
 .ev .note {
   margin: 0.65rem auto 0;

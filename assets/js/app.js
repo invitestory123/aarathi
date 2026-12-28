@@ -21,7 +21,7 @@
   };
 
   const heading = (eyebrow, title) => `
-    <p class="eyebrow">${esc(eyebrow)}</p>
+    ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
     <h2 class="h2">${esc(title)}</h2>
     <div class="orn" aria-hidden="true"><i></i></div>
   `;
@@ -33,16 +33,8 @@
   // Render hero text
   const h = cfg.hero;
   $("#heroText").innerHTML = `
-    <p class="eyebrow">${esc(h.eyebrow)}</p>
-    <p class="lead">${esc(h.lead)}</p>
-    <h1 class="names">
-      <span>${esc(h.names[0])}</span>
-      <span class="amp">&amp;</span>
-      <span>${esc(h.names[1])}</span>
-    </h1>
+    <p class="hero-invite">${esc(h.message)}</p>
     <div class="rule" aria-hidden="true"><i></i></div>
-    <p class="hero-date">${esc(h.date)}</p>
-    <p class="hero-place">${esc(h.place)}</p>
   `;
 
   // Render sections
@@ -58,13 +50,6 @@
             <strong>${esc(cfg.quote.names)}</strong>
           </footer>
         </blockquote>
-        ${cfg.invitation.lines
-          .map((line) => {
-            if (line.kind === "label") return `<p class="label">${esc(line.text)}</p>`;
-            if (line.kind === "names") return `<p class="nm">${esc(line.text)}</p>`;
-            return `<p class="body">${esc(line.text)}</p>`;
-          })
-          .join("")}
         <img class="divider" src="assets/images/divider-v2.webp" alt="" aria-hidden="true" />
       </div>
     </section>
@@ -145,20 +130,6 @@
     `;
   };
 
-  const renderClosing = () => {
-    const cl = cfg.closing;
-    return `
-      <section class="sec closing" id="closing">
-        <span class="sec-art" aria-hidden="true"></span>
-        <img class="mini" src="assets/images/urn-v2.webp" alt="" aria-hidden="true" />
-        <p class="dua">${esc(cl.quote)}</p>
-        <p class="line">${esc(cl.line)}</p>
-        <p class="cn">${esc(cl.names)}</p>
-        <div class="orn" aria-hidden="true"><i></i></div>
-      </section>
-    `;
-  };
-
   const renderDiya = () => {
     const d = cfg.diya;
     return `
@@ -170,8 +141,8 @@
             <svg viewBox="0 0 80 80"><path d="m40 2 5 28 28-12-22 22 26 12-29-2-8 28-5-28-28 12 22-22L3 28l29 2Z"/></svg>
             <svg viewBox="0 0 80 80"><path d="m40 2 5 28 28-12-22 22 26 12-29-2-8 28-5-28-28 12 22-22L3 28l29 2Z"/></svg>
           </div>
-          <p class="eyebrow">${esc(d.eyebrow)}</p>
-          <h2 class="light-heading">${esc(d.headingLead)}<br><em>${esc(d.headingEm)}</em></h2>
+          ${d.eyebrow ? `<p class="eyebrow">${esc(d.eyebrow)}</p>` : ""}
+          <h2 class="light-heading">${esc(d.heading)}</h2>
           <p class="light-copy">${esc(d.copy)}</p>
           <div class="diya-stage" id="diyaStage">
             <div class="diya-halo" aria-hidden="true"></div>
@@ -201,10 +172,9 @@
   $("#sections").innerHTML = [
     renderInvitation(),
     renderScratch(),
-    renderDiya(),
     renderCountdown(),
     renderEvents(),
-    renderClosing()
+    renderDiya()
   ].join("");
 
   // Section reveal observer for medallion animation
@@ -605,7 +575,7 @@
       openCalendarModal(
         [
           {
-            title: `${item.label} — ${cfg.closing.names}`,
+            title: `${item.label} — ${cfg.quote.names}`,
             start: item.start,
             end: item.end,
             location: [item.venue, item.address].filter(Boolean).join(", "),
